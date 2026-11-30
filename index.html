@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>성령고 찍신 | 드라마 〈각성〉</title>
-<meta name="game-version" content="3.2.4">
+<meta name="game-version" content="3.2.5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Myeongjo:wght@800&family=Nanum+Gothic+Coding:wght@700&family=Noto+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -529,6 +529,10 @@ body.reduce-fx .heart-bg.thump{ transform:none }
 @media (prefers-reduced-motion: reduce){ .omr-sheet{ animation:none !important } .ob .ink{ transition:none } }
 
 /* ===================== 2차: 시작 화면(학교 문서형) ===================== */
+.title-screen{ min-height:100vh; background:#fff; }
+.title-screen .doc{ background:#fff; border-color:#dedede; box-shadow:0 1px 2px rgb(0 0 0 / 8%), 0 12px 30px rgb(0 0 0 / 9%); }
+body.theme-title{ background:#fff; }
+body.theme-title .icon-btn{ background:#fff; }
 .doc{ position:relative; width:100%; max-width:560px; background:var(--paper2); border:1px solid #d3cbc1; box-shadow:0 1px 2px rgba(0,0,0,.08), 0 12px 30px rgba(60,40,30,.12); padding:18px 22px 20px; font-family:var(--sans); color:var(--ink2) }
 .doc-head{ display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--print); padding-bottom:10px; border-bottom:1px solid #6e6464 }
 .crest{ display:block; margin:18px auto 6px; width:58px; height:64px }
@@ -1391,7 +1395,7 @@ function SchoolCrest() {
 function TitleScreen({ nickname, playCount, onStart, onReset, onBadges, onRanking, onNickname, onTeaser, badgeCount, reduceFx, onToggleFx }) {
   const [armed, setArmed] = useState(false);
   useEffect(() => { if (!armed) return; const t = setTimeout(() => setArmed(false), 3000); return () => clearTimeout(t); }, [armed]);
-  return html`<div className="screen center paper-screen"><div className="doc pop-in">
+  return html`<div className="screen center paper-screen title-screen"><div className="doc pop-in">
     <div className="doc-head"><span>${TEXT.DOC_DEPT}</span><span>${TEXT.DOC_NO}</span></div>
     <${SchoolCrest}/>
     <div className="yr">${TEXT.DOC_YEAR}</div>
@@ -2192,7 +2196,7 @@ function App() {
   const dark = (tookDrug && ["blackout", "exam", "grading", "bell"].includes(gamePhase))
     || ["message", "error", "bridge", "teaserDrug", "ending", "preVideo", "pillVideo", "drugCard", "teaserNormal", "teaserTitle"].includes(gamePhase);
   const paper = ["title", "nickname", "intro", "bell", "exam", "grading", "result", "horror", "ranking"].includes(gamePhase);
-  const theme = dark ? "theme-dark" : gamePhase === "pill" ? "theme-dim" : paper ? "theme-paper" : "theme-light";
+  const theme = dark ? "theme-dark" : gamePhase === "title" ? "theme-title" : gamePhase === "pill" ? "theme-dim" : paper ? "theme-paper" : "theme-light";
   useEffect(() => { document.body.className = theme + (reduceFx ? " reduce-fx" : ""); }, [theme, reduceFx]);
 
   useEffect(() => {
